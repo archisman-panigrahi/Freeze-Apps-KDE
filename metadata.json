@@ -5,7 +5,7 @@
         "Name": "Freeze certain apps to save battery",
         "Description": "Pauses selected background apps with SIGSTOP to help save battery and resumes them with SIGCONT. Choose apps in the widget settings, then use Freeze and Unfreeze to control them.",
         "Version": "1.0",
-        "Icon": "firefox",
+        "Icon": "com.github.archisman-panigrahi.freezetoggle",
         "Category": "Utilities",
         "License": "GPL-3.0-or-later",
         "Authors": [

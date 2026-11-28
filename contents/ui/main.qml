@@ -15,7 +15,7 @@ PlasmoidItem {
     Layout.minimumWidth: Kirigami.Units.gridUnit * 4
     Layout.minimumHeight: Kirigami.Units.gridUnit * 2
 
-    Plasmoid.icon: "firefox"
+    Plasmoid.icon: Qt.resolvedUrl("../images/com.github.archisman-panigrahi.freezetoggle.svg").toString()
     Plasmoid.title: i18n("Freeze certain apps to save battery")
     toolTipMainText: i18n("Freeze certain apps to save battery")
 

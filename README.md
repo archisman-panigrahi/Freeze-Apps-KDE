@@ -1,4 +1,4 @@
-# Freeze certain apps to save battery
+# <img src="contents/images/com.github.archisman-panigrahi.freezetoggle.svg" align="left" width="64" height="64">  <br> Freeze certain apps to save battery
 
 ![Freeze and Unfreeze buttons in the widget](Freeze-apps-save-battery.png)
 

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 1254 1254" role="img" aria-labelledby="title">
+  <title id="title">Smiling ice cube with an energy-saving leaf</title>
+  <defs>
+    <clipPath id="cube">
+      <path d="M245 489 439 370Q498 335 568 345L933 399Q1049 416 1063 529L1065 963Q1065 1037 1000 1088L893 1169Q854 1202 791 1207L322 1169Q182 1160 182 1012L182 657Q182 552 245 489Z"/>
+    </clipPath>
+    <linearGradient id="front" x1="260" y1="530" x2="790" y2="1140" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c5f6ff"/>
+      <stop offset="1" stop-color="#43cdef"/>
+    </linearGradient>
+    <linearGradient id="top" x1="440" y1="330" x2="770" y2="620" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b7f3ff"/>
+      <stop offset="1" stop-color="#50d1f4"/>
+    </linearGradient>
+    <linearGradient id="side" x1="830" y1="560" x2="1060" y2="1050" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#71e0fa"/>
+      <stop offset="1" stop-color="#06add9"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="790" y1="160" x2="1000" y2="340" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#55e734"/>
+      <stop offset="1" stop-color="#8ff04d"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded cube silhouette and three faces. -->
+  <g clip-path="url(#cube)">
+  <path d="M245 489 439 370Q498 335 568 345L933 399Q1049 416 1063 529L1065 963Q1065 1037 1000 1088L893 1169Q854 1202 791 1207L322 1169Q182 1160 182 1012L182 657Q182 552 245 489Z" fill="url(#front)"/>
+  <path d="m238 500 201-130q59-35 129-25l365 54q61 9 89 47L825 610q-31 24-78 17L283 559q-50-8-45-59Z" fill="url(#top)"/>
+  <path d="m825 610 197-164q38 33 41 83l2 434q0 74-65 125l-107 81q-31 26-66 33 16-47 16-108V712q0-67-18-102Z" fill="url(#side)"/>
+  <!-- A few broad ice highlights keep the mark readable when small. -->
+  <path d="m267 538 480 69q44 7 78-18l190-151" fill="none" stroke="#c5f7ff" stroke-width="34" stroke-linecap="round"/>
+  <path d="M365 476q74-52 165-76 32-6 45 17t-16 38l-158 59q-47 13-48-10-1-15 12-28Z" fill="#ebfcff"/>
+  <path d="M225 710q-2-52 51-91 39-30 64-4t-7 49q-49 26-66 72-20 48-37 12Z" fill="#fff"/>
+  <path d="M202 979q12 69 40 58l30-46q17-25 31 4l59 105q18 32 37 4l29-48q15-24 31-1l39 49q17 23 34-2l20-28q15-22 33 2l58 70q27 31 43-5l28-54q15-28 34-1l62 83q27 35 45-6l30-67q13-26 27-9v116l-506-35q-115-8-115-132Z" fill="#0db7dc"/>
+  <path d="m852 1119 115-173q24-32 52 2l37 38q-12 58-56 102l-107 81q-23 19-49 27Z" fill="#04b0d8"/>
+  <path d="M825 639q18 30 18 73v382q0 60-16 108" fill="none" stroke="#a4effc" stroke-width="28" stroke-linecap="round"/>
+  </g>
+  <path d="M245 489 439 370Q498 335 568 345L933 399Q1049 416 1063 529L1065 963Q1065 1037 1000 1088L893 1169Q854 1202 791 1207L322 1169Q182 1160 182 1012L182 657Q182 552 245 489Z" fill="none" stroke="#005563" stroke-width="36" stroke-linejoin="round"/>
+  <!-- Happy face. -->
+  <g fill="none" stroke="#005563" stroke-width="34" stroke-linecap="round">
+    <path d="M330 786q46-78 94 0"/>
+    <path d="M626 798q46-78 94 0"/>
+    <path d="M467 849q48 73 106 0"/>
+  </g>
+  <g fill="#3ccbee">
+    <ellipse cx="315" cy="862" rx="55" ry="34"/>
+    <ellipse cx="730" cy="881" rx="55" ry="34"/>
+  </g>
+  <!-- Leaf and curved stem. -->
+  <path d="M759 383Q679 300 731 204 785 107 916 104q82-2 132-25 8 141-65 222-66 75-176 99Z" fill="url(#leaf)" stroke="#005b50" stroke-width="35" stroke-linejoin="round"/>
+  <path d="M726 444q12-147 189-231" fill="none" stroke="#006457" stroke-width="37" stroke-linecap="round"/>
+</svg>
