@@ -14,7 +14,8 @@
                 "Email": "apandada1@gmail.com"
             }
         ],
-        "Website": "https://github.com/archisman-panigrahi/Freeze-Apps-KDE"
+        "Website": "https://github.com/archisman-panigrahi/Freeze-Apps-KDE",
+        "BugReportUrl": "https://github.com/archisman-panigrahi/Freeze-Apps-KDE/issues"
     },
     "X-Plasma-API-Minimum-Version": "6.0",
     "X-Plasma-MainScript": "ui/main.qml"
