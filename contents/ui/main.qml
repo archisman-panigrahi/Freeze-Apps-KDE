@@ -9,8 +9,9 @@ PlasmoidItem {
     id: root
 
     // Compact by default.
-    width: Kirigami.Units.gridUnit * 4
-    height: Kirigami.Units.gridUnit * 3
+    // Current size after manual resize: 272 x 128 px (`ItemGeometries...Applet-42:x,y,272,128,0`).
+    width: 272
+    height: 128
     Layout.minimumWidth: Kirigami.Units.gridUnit * 4
     Layout.minimumHeight: Kirigami.Units.gridUnit * 2
 
