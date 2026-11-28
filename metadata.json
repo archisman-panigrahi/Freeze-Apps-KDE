@@ -1,0 +1,20 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "org.example.freezetoggle",
+        "Name": "Freeze certain apps to save battery",
+        "Description": "Freeze/unfreeze apps with SIGSTOP/SIGCONT to save battery; comma-separated app names (default firefox,chromium,chrome).\n\nExecutes via KDE executable engine (sh -c):\n  pkill -A -STOP -u \"$USER\" -f '<pattern>'      (Freeze)\n  pkill -A -CONT -u \"$USER\" -f '<pattern>'      (Unfreeze)\nwhere <pattern> is the comma-separated app list trimmed, regex-escaped, and joined as a quoted POSIX-ERE alternation (name1|name2|...). No background script. pkill -A (--ignore-ancestors); pkill excludes itself; only processes owned by $USER are signaled.",
+        "Version": "1.1",
+        "Icon": "firefox",
+        "Category": "Utilities",
+        "License": "GPL-3.0-or-later",
+        "Authors": [
+            {
+                "Name": "Archisman Panigrahi",
+                "Email": "apandada1@gmail.com"
+            }
+        ]
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-MainScript": "ui/main.qml"
+}
