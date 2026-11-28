@@ -13,7 +13,7 @@ On KDE Plasma 6, download or clone this repository and install the widget from i
 ```bash
 git clone https://github.com/archisman-panigrahi/Freeze-Apps-KDE.git
 cd Freeze-Apps-KDE
-kpackagetool6 --type Plasma/Applet --install .
+sh install.sh
 ```
 
 Then right-click the desktop → **Add Widgets…** → search for **Freeze certain apps to save battery** and add it.
@@ -21,7 +21,13 @@ Then right-click the desktop → **Add Widgets…** → search for **Freeze cert
 To update an existing installation, run this from the repository folder:
 
 ```bash
-kpackagetool6 --type Plasma/Applet --upgrade .
+sh install.sh
+```
+
+To uninstall the widget and its icon:
+
+```bash
+sh uninstall.sh
 ```
 
 ---
