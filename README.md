@@ -23,3 +23,6 @@ To update an existing installation, run this from the repository folder:
 ```bash
 kpackagetool6 --type Plasma/Applet --upgrade .
 ```
+
+---
+Note: The coding agent Opencode was used to create this widget.
