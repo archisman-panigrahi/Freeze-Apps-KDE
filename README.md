@@ -1,10 +1,10 @@
 # Freeze certain apps to save battery
 
+![Freeze and Unfreeze buttons in the widget](Freeze-apps-save-battery.png)
+
 A KDE Plasma 6 widget that pauses background apps to help save battery.
 
 Choose which apps to pause in the widget settings, then use **Freeze** and **Unfreeze** to pause and resume them. The widget sends `SIGSTOP` and `SIGCONT` signals to matching processes owned by your user.
-
-![Freeze and Unfreeze buttons in the widget](Freeze-apps-save-battery.png)
 
 ## Install
 
