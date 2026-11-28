@@ -55,6 +55,37 @@ PlasmoidItem {
         return "pkill -A -" + sig + " -u \"$USER\" -f '" + root.appsPattern() + "'";
     }
 
+    component CenteredButton: PlasmaComponents.Button {
+        id: button
+
+        contentItem: Item {
+            implicitWidth: buttonContents.implicitWidth
+            implicitHeight: buttonContents.implicitHeight
+
+            RowLayout {
+                id: buttonContents
+                anchors.centerIn: parent
+                width: Math.min(implicitWidth, parent.width)
+                spacing: button.spacing
+
+                Kirigami.Icon {
+                    source: button.icon.name
+                    implicitWidth: Kirigami.Units.iconSizes.small
+                    implicitHeight: Kirigami.Units.iconSizes.small
+                }
+
+                PlasmaComponents.Label {
+                    text: button.text
+                    font: button.font
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
+                    elide: Text.ElideRight
+                    Layout.fillWidth: true
+                }
+            }
+        }
+    }
+
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: Kirigami.Units.smallSpacing
@@ -73,14 +104,14 @@ PlasmoidItem {
             Layout.fillWidth: true
             spacing: Kirigami.Units.smallSpacing
 
-            PlasmaComponents.Button {
+            CenteredButton {
                 text: i18n("Freeze")
                 icon.name: "media-playback-pause"
                 Layout.fillWidth: true
                 onClicked: root.run(root.pkillCmd("STOP"))
             }
 
-            PlasmaComponents.Button {
+            CenteredButton {
                 text: i18n("Unfreeze")
                 icon.name: "media-playback-start"
                 Layout.fillWidth: true
