@@ -14,7 +14,7 @@ Kirigami.FormLayout {
     }
 
     QQC2.Label {
-        text: i18n("Comma-separated application names matched against full command line (pkill -f). Default: firefox,chromium,chrome.")
+        text: i18n("Enter app names or desktop IDs separated by commas. If the systemd freezer is unavailable, app names are matched against running command lines.")
         wrapMode: Text.WordWrap
         Layout.fillWidth: true
         opacity: 0.7

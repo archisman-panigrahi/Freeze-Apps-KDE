@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import org.kde.plasma.components as PlasmaComponents
 import org.kde.plasma.plasmoid
@@ -18,9 +19,12 @@ PlasmoidItem {
     Plasmoid.icon: Qt.resolvedUrl("../images/com.github.archisman-panigrahi.freezetoggle.svg").toString()
     Plasmoid.title: i18n("Freeze certain apps to save battery")
     toolTipMainText: i18n("Freeze certain apps to save battery")
+    toolTipSubText: statusDetails
 
-    // KDE executable engine runs a command string via `sh -c`.
-    // `-A` (--ignore-ancestors) keeps pkill from matching its own wrapper shell.
+    property bool busy: false
+    property string statusText: ""
+    property string statusDetails: ""
+
     Plasma5Support.DataSource {
         id: exec
         engine: "executable"
@@ -28,31 +32,37 @@ PlasmoidItem {
 
         onNewData: function(sourceName, data) {
             exec.disconnectSource(sourceName);
+            const output = String(data["stdout"] || "").trim();
+            const errors = String(data["stderr"] || "").trim();
+            if (data["exit code"] === 0 && data["exit status"] === 0) {
+                root.statusText = output.split("\n").join(" · ");
+            } else {
+                root.statusText = output ? i18n("Some apps could not be changed") :
+                                           errors.split("\n")[0] || i18n("Could not run the app freezer");
+            }
+            root.statusDetails = [output, errors].filter(Boolean).join("\n") || root.statusText;
+            root.busy = false;
         }
     }
 
-    function run(cmd) {
-        exec.connectSource(cmd);
+    // The executable engine takes a shell command. Quote each argument separately.
+    function shellQuote(value) {
+        return "'" + value.replace(/'/g, "'\\''") + "'";
     }
 
-    // Comma-separated app names from app settings -> pkill POSIX-ERE alternation.
-    function escapeRegExp(s) {
-        return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    }
-
-    function appsPattern() {
-        var raw = (Plasmoid.configuration.apps || "firefox,chromium,chrome");
-        var parts = raw.split(",").map(function(s) { return s.trim(); })
-                        .filter(function(s) { return s.length > 0; });
-        if (parts.length === 0) {
-            parts = ["firefox", "chromium", "chrome"];
+    function run(action) {
+        const url = Qt.resolvedUrl("freezer.py").toString();
+        const script = decodeURIComponent(url.replace(/^file:\/\//, ""));
+        const args = [script, action];
+        if (action === "freeze") {
+            const configured = (Plasmoid.configuration.apps || "").split(",")
+                                 .map(name => name.trim()).filter(Boolean);
+            args.push(...(configured.length ? configured : ["firefox", "chromium", "chrome"]));
         }
-        return parts.map(root.escapeRegExp).join("|");
-    }
-
-    function pkillCmd(sig) {
-        // `pkill -A -STOP|-CONT -u "$USER" -f '<pattern>'`
-        return "pkill -A -" + sig + " -u \"$USER\" -f '" + root.appsPattern() + "'";
+        busy = true;
+        statusText = action === "freeze" ? i18n("Freezing…") : i18n("Unfreezing…");
+        statusDetails = statusText;
+        exec.connectSource("python3 " + args.map(root.shellQuote).join(" "));
     }
 
     component CenteredButton: PlasmaComponents.Button {
@@ -108,15 +118,32 @@ PlasmoidItem {
                 text: i18n("Freeze")
                 icon.name: "media-playback-pause"
                 Layout.fillWidth: true
-                onClicked: root.run(root.pkillCmd("STOP"))
+                enabled: !root.busy
+                onClicked: root.run("freeze")
             }
 
             CenteredButton {
                 text: i18n("Unfreeze")
                 icon.name: "media-playback-start"
                 Layout.fillWidth: true
-                onClicked: root.run(root.pkillCmd("CONT"))
+                enabled: !root.busy
+                onClicked: root.run("thaw")
             }
+        }
+
+        PlasmaComponents.Label {
+            text: root.statusText
+            textFormat: Text.PlainText
+            horizontalAlignment: Text.AlignHCenter
+            elide: Text.ElideRight
+            visible: text.length > 0
+            Layout.fillWidth: true
+
+            HoverHandler {
+                id: statusHover
+            }
+            QQC2.ToolTip.visible: statusHover.hovered && root.statusDetails.length > 0
+            QQC2.ToolTip.text: root.statusDetails
         }
     }
 }
